@@ -1,6 +1,13 @@
 <script setup lang="ts">
 // const route = useRoute()
 
+const privateItems = computed(() => [
+  {
+    label: 'Click HERE for product brief',
+    to: '/blog/catepie-mvp'
+  }
+])
+
 const items = computed(() => [
   // {
   //   label: 'Docs',
@@ -34,6 +41,13 @@ const items = computed(() => [
       :items="items"
       variant="link"
     />
+
+    <SignedIn>
+      <UNavigationMenu
+        :items="privateItems"
+        variant="link"
+      />
+    </SignedIn>
 
     <template #right>
       <UColorModeButton />
